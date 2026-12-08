@@ -1,0 +1,335 @@
+<!doctype html>
+<!--
+  TreadSync support and privacy page.
+
+  One self-contained file on purpose: no scripts, no web fonts, no images, no analytics. The
+  privacy policy below promises that TreadSync talks to no server of ours, and a page that loaded a
+  tracker or a font from a third-party CDN to say so would contradict itself on the first request.
+
+  US English, because this is customer copy for the US and Canadian storefronts, like the listing.
+
+  Published by `make publish-site` to bktz/TreadSync-site (GitHub Pages). App Store Connect fields:
+    Support URL         https://bktz.github.io/TreadSync-site/
+    Privacy Policy URL  https://bktz.github.io/TreadSync-site/#privacy
+
+  This page is the ONLY copy of the privacy policy. The app holds no text of its own: Settings ->
+  Privacy Policy opens SettingsView.privacyPolicyURL, which is a placeholder until this page is
+  hosted and must then be set to the same #privacy URL as App Store Connect.
+
+  When the app's data handling changes, change the policy here in the same commit and move the
+  Effective date. See app-store/README.md section 3.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>TreadSync — Support and Privacy</title>
+<meta name="description" content="Support, frequently asked questions and the privacy policy for TreadSync, guided treadmill classes for iPhone and Apple Watch.">
+<style>
+  /* The app's own palette: the near-black run background and the orange it uses for
+     out-of-band and "run before" marks. Light mode darkens the orange to keep link contrast. */
+  :root {
+    --bg: #040405;
+    --surface: #111214;
+    --rule: #26282c;
+    --text: #f2f4f8;
+    --muted: #a3a8b3;
+    --accent: #ff9e2e;
+    --measure: 40rem;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fbfbfc;
+      --surface: #ffffff;
+      --rule: #e3e5e9;
+      --text: #121316;
+      --muted: #5b606b;
+      --accent: #a35400;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main, header, footer, nav { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 4rem; padding-bottom: 1.5rem; }
+  .mark {
+    display: inline-block; width: .7rem; height: .7rem; border-radius: 50%;
+    background: var(--accent); margin-right: .55rem; vertical-align: .12em;
+  }
+  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; }
+  .lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+  nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); }
+  section { padding: 2.5rem 0 .5rem; scroll-margin-top: 1rem; }
+  h2 { font-size: 1.55rem; letter-spacing: -.01em; margin: 0 0 1rem; }
+  h3 { font-size: 1.05rem; margin: 1.75rem 0 .35rem; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  ul { padding-left: 1.2rem; }
+  li + li { margin-top: .35rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 1.25rem 1.35rem; margin: 1rem 0;
+  }
+  .card p { margin: 0; }
+  .card p + p { margin-top: .5rem; }
+  .email { font-size: 1.2rem; font-weight: 600; }
+  details { border-top: 1px solid var(--rule); padding: .9rem 0; }
+  details:last-of-type { border-bottom: 1px solid var(--rule); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "\2013"; }
+  details p, details ul { margin: .6rem 0 0; }
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+  th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--rule); }
+  th { color: var(--muted); font-weight: 600; }
+  footer { padding-top: 3rem; padding-bottom: 4rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="mark" aria-hidden="true"></span>TreadSync</h1>
+  <p class="lede">Guided treadmill classes for iPhone and Apple Watch.</p>
+</header>
+
+<nav aria-label="On this page">
+  <a href="#support">Support</a>
+  <a href="#faq">Questions</a>
+  <a href="#privacy">Privacy Policy</a>
+</nav>
+
+<main>
+
+<section id="support">
+  <h2>Support</h2>
+  <p>A question, a treadmill that won't connect, or an idea for a class: email us and a real person
+  will reply, usually within two business days.</p>
+  <div class="card">
+    <p class="email"><a href="mailto:digibelinc@gmail.com?subject=TreadSync%20support">digibelinc@gmail.com</a></p>
+    <p class="muted">It helps to include your treadmill's make and model, your iPhone and Apple Watch
+    models, and the TreadSync version shown in Settings.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <details>
+    <summary>Which treadmills work with TreadSync?</summary>
+    <p>Treadmills that support the Bluetooth <strong>FTMS</strong> (Fitness Machine Service)
+    standard, which most current connected treadmills do. The manual or spec sheet may say
+    "FTMS" or "Bluetooth FTMS", or that the treadmill works with third-party training apps.
+    Treadmills that pair only with their manufacturer's own app are not supported.</p>
+    <p>No compatible treadmill? Classes and free runs still run on the clock, with audio cues and
+    Apple Watch heart rate.</p>
+  </details>
+
+  <details>
+    <summary>TreadSync can't find my treadmill.</summary>
+    <ul>
+      <li>Close the manufacturer's app and any other fitness app. Most treadmills accept only one
+      Bluetooth connection at a time.</li>
+      <li>Some consoles have a Bluetooth mode setting. On Horizon consoles, for example, switch the
+      console from heart rate monitor mode to tablet mode.</li>
+      <li>Wake the console: many stop advertising when the display sleeps.</li>
+      <li>Check that TreadSync has Bluetooth permission in iPhone Settings → Apps → TreadSync.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Does TreadSync change my treadmill's speed by itself?</summary>
+    <p>Only when you ask it to. Plain <strong>START</strong> sends nothing to the treadmill.
+    <strong>START &amp; SET</strong> sets the first block's speed and incline once, as the class
+    begins. <strong>AUTO</strong> is off until you switch it on; with it on, TreadSync sets the
+    speed and incline for each block as it begins, and stops the belt when the class ends. The
+    first time you switch AUTO on, TreadSync explains exactly what it will do and asks you to
+    confirm.</p>
+    <p>TreadSync changes only a belt that is already moving and never starts a stopped one.</p>
+    <p>Your treadmill's stop button and safety key always stop the belt, whatever the app is doing.
+    Keep the safety key clipped on.</p>
+  </details>
+
+  <details>
+    <summary>Do I need an Apple Watch?</summary>
+    <p>No. Without one, your iPhone saves each class to Apple Health. With an Apple Watch, the
+    workout starts on your wrist automatically, records your heart rate, and is saved from the
+    watch, so it counts toward your Activity rings like any other workout.</p>
+  </details>
+
+  <details>
+    <summary>Why does TreadSync ask for Apple Health access?</summary>
+    <p>To read your heart rate and heart rate zones during a class, to show your other runs in
+    History, and to save each class as a workout. Your date of birth, height, body fat and fitness
+    figures are asked for separately, and only if you switch on <em>Share Health Data</em> in Web
+    Transfer. You can change any of this at any time in the Health app under Profile → Apps →
+    TreadSync. Classes still run if you decline.</p>
+  </details>
+
+  <details>
+    <summary>Which units does TreadSync use?</summary>
+    <p>Speed is shown in miles per hour and distance in kilometers. Other units aren't available
+    yet.</p>
+  </details>
+
+  <details>
+    <summary>How do I move my workouts to a computer?</summary>
+    <p>Tap the network button at the top of the home screen to open Web Transfer, then scan the QR
+    code it shows, or visit the address it shows from a browser on the same Wi-Fi network and type
+    the code. It stops, and the code changes, as soon as you leave that screen or the app. Your
+    Apple Health profile is shared only if you switch on <em>Share Health Data</em> on that screen,
+    and the switch is off again each time Web Transfer starts. Every class is also saved in Apple
+    Health.</p>
+  </details>
+
+  <details>
+    <summary>How do I get a refund?</summary>
+    <p>Purchases are handled by Apple. Request a refund at
+    <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>. We'd also like to
+    hear what didn't work, so please email us too; we may be able to fix it.</p>
+  </details>
+</section>
+
+<section id="privacy">
+  <h2>Privacy Policy</h2>
+  <p class="muted">Effective December 8, 2026</p>
+
+  <p>TreadSync is made by Benjamin Katznelson ("we", "us"). The short version: <strong>we don't
+  collect any of your data.</strong> TreadSync has no account and no server of ours, and it
+  contains no advertising, analytics or tracking. Your workouts stay on your iPhone, your Apple
+  Watch and in Apple Health.</p>
+
+  <h3>What TreadSync uses, and where it stays</h3>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Data</th><th scope="col">Why</th><th scope="col">Where it stays</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Apple Health: heart rate, resting heart rate, weight, workouts, distance, speed,
+        energy, steps, effort and routes. Only if you switch on Share Health Data in Web Transfer:
+        date of birth, height, body fat, VO2 max, heart rate variability and heart rate
+        recovery</td>
+        <td>Heart rate and zones during a class; estimating calories; your runs in History and
+        Trends; saving each class as a workout; sharing your profile with your own browser when you
+        ask</td>
+        <td>On your devices and in Apple Health. Never sent to us or to anyone else.</td>
+      </tr>
+      <tr>
+        <td>Treadmill data over Bluetooth: speed, incline, distance</td>
+        <td>Showing and recording your class; setting speed and incline when you tap START &amp;
+        SET or switch AUTO on</td>
+        <td>On your devices</td>
+      </tr>
+      <tr>
+        <td>Approximate location, once when a class starts. TreadSync asks for approximate
+        location by default; you can grant a precise one in iPhone Settings, but it is not
+        needed</td>
+        <td>Recording where a class was run</td>
+        <td>Saved with that workout on your devices and in Apple Health. To turn the coordinate
+        into a place name, it is sent to Apple's map service, which handles it under
+        <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</td>
+      </tr>
+      <tr>
+        <td>Your classes, settings and workout history, including the heart rate, speed and
+        incline recorded during each class</td>
+        <td>Running the app</td>
+        <td>On your device, and in your device backups like any app's data</td>
+      </tr>
+      <tr>
+        <td>A small technical record of how each workout was saved: event names, times and
+        internal identifiers, with no heart rate, location or other Health values</td>
+        <td>Troubleshooting a workout that did not save correctly to Apple Health</td>
+        <td>On your iPhone and Apple Watch, and in your device backups like the rest of the app's
+        data. Capped at about 2 MB on each device, with the oldest entries discarded as it fills.
+        TreadSync has no way to send or export it</td>
+      </tr>
+      <tr>
+        <td>Photos, add only</td>
+        <td>Saving the picture of a run when you choose Save Image</td>
+        <td>In your photo library. TreadSync never reads your photos</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>We never use Health data for advertising or marketing, never sell it, and never share it with
+  third parties. TreadSync does not sync anything to iCloud itself. Apple Health manages its own
+  data, including any iCloud syncing you have turned on for Health. TreadSync's own history, which
+  includes the heart rate recorded during each class, lives in the app's storage on your iPhone, so
+  it is included in your device backups (iCloud Backup or a computer backup) as any app's data
+  is.</p>
+
+  <h3>Features that use your local network</h3>
+  <ul>
+    <li><strong>Web Transfer</strong> runs a small web server on your iPhone, only while that
+    screen is open and TreadSync is in the foreground, and only over Wi-Fi. Every request needs a
+    random key that is new each time Web Transfer starts, carried in the link and QR code on screen
+    or obtained by typing the code shown there. A browser with that key can download your history
+    and manage your classes, and, only if you switch on Share Health Data on that screen, read your
+    Health profile; that switch is off each time Web Transfer starts. The connection is plain,
+    unencrypted HTTP, so use it only on a network you trust. Nothing is sent to us.</li>
+    <li><strong>Home Assistant</strong> fan control is used only if you set it up. It sends on and
+    off commands to your own Home Assistant server using the address and access token you enter.
+    The token is kept in your iPhone's Keychain, on this device only. TreadSync uses plain
+    <code>http://</code> only for an address on your local network, and warns you that the token
+    then travels unencrypted on that network; anywhere else it requires <code>https://</code>. This
+    is the only feature that asks for Local Network permission.</li>
+  </ul>
+
+  <h3>Sharing that you choose</h3>
+  <p>When you share a picture of a run or export a class file, it goes only where you send it
+  through the iOS share sheet.</p>
+
+  <h3>Logs and crash reports</h3>
+  <p>TreadSync has no diagnostic logging that leaves your device and no screen for exporting logs.
+  The technical record described above stays on your iPhone and Apple Watch.</p>
+  <p>If you've turned on <em>Share With App Developers</em> in iPhone Settings → Privacy &amp;
+  Security → Analytics &amp; Improvements, Apple may give us anonymous crash reports and usage
+  statistics. They don't identify you and contain no Health data. You can turn this off at any
+  time in the same place.</p>
+
+  <h3>Your control and deleting your data</h3>
+  <ul>
+    <li>Change or remove TreadSync's access to Health, Location, Bluetooth, Photos or your local
+    network at any time in iPhone Settings, or in the Health app under Profile → Apps →
+    TreadSync.</li>
+    <li>Delete any workout from History inside the app.</li>
+    <li>Deleting TreadSync removes everything it stored on your device. Workouts it saved to Apple
+    Health stay there until you delete them in the Health app. iOS can keep an app's Keychain items
+    after the app is deleted, so if you set up Home Assistant, tap <em>Forget Home Assistant</em>
+    in Settings → Fan first to remove its token.</li>
+  </ul>
+  <p>Because we hold none of your data, there is nothing for us to access, correct or delete on
+  your behalf, but we're happy to help you do it on your device.</p>
+
+  <h3>Children</h3>
+  <p>TreadSync is not directed to children under 13, and we do not knowingly collect information
+  from anyone, of any age.</p>
+
+  <h3>Changes</h3>
+  <p>If TreadSync ever starts handling data differently, we'll update this policy and its
+  effective date before that version is released.</p>
+
+  <h3>Contact</h3>
+  <p>Questions about privacy: <a href="mailto:digibelinc@gmail.com?subject=TreadSync%20privacy">digibelinc@gmail.com</a></p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 Benjamin Katznelson. Apple, Apple Watch, Apple Health and iPhone are trademarks of
+  Apple Inc. TreadSync is not affiliated with or endorsed by Apple or any treadmill maker.</p>
+</footer>
+
+</body>
+</html>
