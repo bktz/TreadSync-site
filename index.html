@@ -178,6 +178,16 @@
   </details>
 
   <details>
+    <summary>What do tips unlock?</summary>
+    <p>Nothing. TreadSync is free, with no ads and nothing locked. The Tip Jar in Settings offers
+    optional one-time tips for anyone who would like to say thanks, as often as they like. Once you
+    have tipped, Settings shows you as a TreadSync Supporter. On a new iPhone, or after reinstalling,
+    tap <strong>Restore Purchases</strong> in the same section.</p>
+    <p>Tips are processed by Apple. To ask for a refund, go to
+    <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
+  </details>
+
+  <details>
     <summary>Which units does TreadSync use?</summary>
     <p>Speed is shown in miles per hour and distance in kilometers. Other units aren't available
     yet.</p>
@@ -202,7 +212,8 @@
   <p>TreadSync is made by Digibel Inc. ("Digibel", "we", "us"). The short version: <strong>we don't
   collect any of your data.</strong> TreadSync has no account and no server of ours, and it
   contains no advertising, analytics or tracking. Your workouts stay on your iPhone, your Apple
-  Watch and in Apple Health.</p>
+  Watch, in Apple Health and, if iCloud is on, in your own iCloud account, where we cannot see
+  them.</p>
 
   <h3>What TreadSync uses, and where it stays</h3>
   <div class="table-wrap">
@@ -230,13 +241,22 @@
         location by default; you can grant a precise one in iPhone Settings, but it is not
         needed</td>
         <td>Recording where a class was run</td>
-        <td>Saved with that workout on your devices and in Apple Health. To turn the coordinate
+        <td>Saved with that workout on your devices, in Apple Health and in your iCloud copy of
+        your history (below). To turn the coordinate
         into a place name, it is sent to Apple's map service, which handles it under
         <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</td>
       </tr>
       <tr>
-        <td>Your classes, settings and workout history, including the heart rate, speed and
-        incline recorded during each class</td>
+        <td>Your workout history, including the heart rate, speed, incline, route and place
+        recorded with each class, and the classes and folders you create</td>
+        <td>Running the app, and bringing your history back if you reinstall TreadSync or move to a
+        new iPhone</td>
+        <td>On your device and in your device backups like any app's data. If iCloud is on for
+        TreadSync, also in the private iCloud database of your own Apple Account, which only you
+        can read</td>
+      </tr>
+      <tr>
+        <td>Your settings</td>
         <td>Running the app</td>
         <td>On your device, and in your device backups like any app's data</td>
       </tr>
@@ -257,11 +277,22 @@
   </table>
   </div>
   <p>We never use Health data for advertising or marketing, never sell it, and never share it with
-  third parties. TreadSync does not sync anything to iCloud itself. Apple Health manages its own
-  data, including any iCloud syncing you have turned on for Health. TreadSync's own history, which
-  includes the heart rate recorded during each class, lives in the app's storage on your iPhone, so
-  it is included in your device backups (iCloud Backup or a computer backup) as any app's data
-  is.</p>
+  third parties. Apple Health manages its own data, including any iCloud syncing you have turned
+  on for Health. TreadSync's own history, which includes the heart rate recorded during each
+  class, lives in the app's storage on your iPhone, so it is included in your device backups
+  (iCloud Backup or a computer backup) as any app's data is.</p>
+
+  <h3>iCloud</h3>
+  <p>If you are signed in to iCloud and iCloud is on for TreadSync, your workout history, your
+  custom classes and your folders are also kept in the private iCloud database of your own Apple
+  Account, using Apple's CloudKit, so they come back if you delete and reinstall TreadSync or set
+  up a new iPhone. That database belongs to you: only you can read it, it counts towards your own
+  iCloud storage, and Apple holds it under
+  <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Digibel cannot see,
+  read or download anything in it, and nothing is sent to a server of ours. Your settings, your
+  Web Transfer password and your Home Assistant token are not part of it. To stop it, turn
+  TreadSync off in iPhone Settings → your name → iCloud; TreadSync then keeps everything on your
+  iPhone only.</p>
 
   <h3>Features that use your local network</h3>
   <ul>
@@ -281,6 +312,12 @@
     is the only feature that asks for Local Network permission.</li>
   </ul>
 
+  <h3>Tips</h3>
+  <p>Tips are in-app purchases processed entirely by Apple under your Apple Account. We never see
+  your name, Apple Account or payment details; Apple gives us only anonymous sales totals. To show
+  that you are a supporter, TreadSync reads your tip history from Apple on your device, and it
+  stays there.</p>
+
   <h3>Sharing that you choose</h3>
   <p>When you share a picture of a run or export a class file, it goes only where you send it
   through the iOS share sheet.</p>
@@ -299,13 +336,18 @@
     network at any time in iPhone Settings, or in the Health app under Profile → Apps →
     TreadSync.</li>
     <li>Delete any workout from History inside the app.</li>
-    <li>Deleting TreadSync removes everything it stored on your device. Workouts it saved to Apple
+    <li>Deleting a workout, class or folder in TreadSync also deletes it from your iCloud copy.</li>
+    <li>Deleting TreadSync removes everything it stored on your device, but not its copy in your
+    iCloud, which is kept so a reinstall can bring it back. To delete that copy, go to iPhone
+    Settings → your name → iCloud → Manage Account Storage (or Storage), choose TreadSync and
+    delete its data. Workouts it saved to Apple
     Health stay there until you delete them in the Health app. iOS can keep an app's Keychain items
     after the app is deleted, so if you set up Home Assistant, tap <em>Forget Home Assistant</em>
     in Settings → Fan first to remove its token.</li>
   </ul>
-  <p>Because we hold none of your data, there is nothing for us to access, correct or delete on
-  your behalf, but we're happy to help you do it on your device.</p>
+  <p>Because we hold none of your data, including the copy in your iCloud, there is nothing for us
+  to access, correct or delete on your behalf, but we're happy to help you do it on your
+  device.</p>
 
   <h3>Children</h3>
   <p>TreadSync is not directed to children under 13, and we do not knowingly collect information
