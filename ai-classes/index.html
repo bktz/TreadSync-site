@@ -1,0 +1,281 @@
+<!doctype html>
+<!--
+  TreadSync: write a class with an AI chat. Served at https://treadsync.digibel.ca/ai-classes/
+  (ClassExchangeSpec.webGuideURL in the app; moving this page means changing that literal too).
+
+  THE PROMPT BLOCK BETWEEN THE TWO MARKERS IS GENERATED. Do not edit it here. It is
+  ClassExchangeSpec.prompt(tuning:) against the shipped library's tuning, HTML-escaped, and
+  ClassExchangeSpecTests rewrites it whenever the two differ, failing that run so the change is
+  seen and committed. Edit Sources/Classes/ClassExchangeSpec.swift and run `make test`.
+
+  One inline script, and it is the page's only departure from the main page's "no scripts": it
+  copies the prompt to the clipboard and makes no request of any kind. Without it the button is
+  never shown and the prompt can still be selected and copied by hand.
+
+  US English, like index.html. Published by `make publish-site`.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>TreadSync — Write a class with AI</title>
+<meta name="description" content="A prompt that teaches an AI chat to write treadmill classes you can paste straight into TreadSync.">
+<style>
+  /* index.html's palette and measure, so the two read as one site. */
+  :root {
+    --bg: #040405;
+    --surface: #111214;
+    --rule: #26282c;
+    --text: #f2f4f8;
+    --muted: #a3a8b3;
+    --accent: #ff9e2e;
+    --measure: 40rem;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #fbfbfc;
+      --surface: #ffffff;
+      --rule: #e3e5e9;
+      --text: #121316;
+      --muted: #5b606b;
+      --accent: #a35400;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    -webkit-text-size-adjust: 100%;
+  }
+  main, header, footer, nav { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
+  header { padding-top: 4rem; padding-bottom: 1.5rem; }
+  .mark {
+    display: inline-block; width: .7rem; height: .7rem; border-radius: 50%;
+    background: var(--accent); margin-right: .55rem; vertical-align: .12em;
+  }
+  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; }
+  .lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
+  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+  nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+  nav a:hover, nav a:focus-visible { color: var(--accent); }
+  section { padding: 2.5rem 0 .5rem; }
+  h2 { font-size: 1.55rem; letter-spacing: -.01em; margin: 0 0 1rem; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  ol { padding-left: 1.3rem; }
+  li + li { margin-top: .5rem; }
+  .prompt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+  .prompt-head h2 { margin: 0; }
+  button {
+    font: inherit; font-size: .95rem; font-weight: 600; cursor: pointer;
+    color: var(--bg); background: var(--accent); border: 0; border-radius: 999px;
+    padding: .45rem 1.1rem;
+  }
+  button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+  pre {
+    background: var(--surface); border: 1px solid var(--rule); border-radius: 14px;
+    padding: 1.1rem 1.2rem; margin: 1rem 0; max-height: 32rem; overflow: auto;
+    font: .82rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    white-space: pre-wrap; overflow-wrap: anywhere;
+  }
+  footer { padding-top: 3rem; padding-bottom: 4rem; color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1><span class="mark" aria-hidden="true"></span>Write a class with AI</h1>
+  <p class="lede">Teach any AI chat TreadSync's class format, describe the workout you want, and
+  paste the result straight into the app.</p>
+</header>
+
+<nav aria-label="Site">
+  <a href="/">TreadSync</a>
+  <a href="#how">How it works</a>
+  <a href="#prompt">The prompt</a>
+</nav>
+
+<main>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li>Copy the prompt below, or in TreadSync open <strong>Manual</strong>, tap
+    <strong>+</strong> and choose <strong>Copy AI prompt</strong>.</li>
+    <li>Paste it into a new AI chat. The chat will ask what you'd like: say how long, what kind of
+    session, and anything to avoid.</li>
+    <li>Copy the class it writes. In TreadSync open <strong>Manual</strong>, tap <strong>+</strong>
+    and choose <strong>Paste a class</strong>. If the chat gave you a <code>.treadsync</code> file
+    instead, choose <strong>Import a class</strong>.</li>
+    <li>The class opens in the class builder with any problems listed underneath. Nothing is saved
+    until you tap Save, and you can ask the chat to fix a problem by pasting it back.</li>
+  </ol>
+  <p class="muted">Classes set an effort, never a speed: TreadSync turns each effort into your own
+  speeds from Settings. AI classes are part of TreadSync Pro: the prompt is here for anyone to
+  read, but copying it in the app, pasting a class and importing one need Pro.</p>
+</section>
+
+<section id="prompt">
+  <div class="prompt-head">
+    <h2>The prompt</h2>
+    <button type="button" id="copy" hidden>Copy</button>
+  </div>
+<!-- BEGIN GENERATED PROMPT -->
+<pre id="prompt-text">
+# Writing a TreadSync class
+
+You are helping me write a treadmill class for TreadSync, an iPhone app that runs structured treadmill workouts and can set the treadmill's speed and incline for me. Everything you need to know about TreadSync's class file is below. Read all of it, then ask me what I would like.
+
+## How to work with me
+
+1. Ask what I want in one short message: how long, what kind of session (easy, tempo, intervals, hills, a mix), and anything to avoid. If I have already told you enough, skip straight to writing.
+2. Write **one class per file**. Before you show it, check it against every rule below, and do the arithmetic: each block's set lengths, times its `repeats`, added up, is the class's length.
+3. Give me the class:
+   - If you can create downloadable files, attach it as a file named after the class and ending in `.treadsync`, such as `threshold-pair.treadsync`.
+   - **Always** also show the same JSON in one ```json code block, with nothing else inside it, so I can copy it. Plain JSON only: no comments, no trailing commas, numbers written as numbers.
+4. Finish with one line saying how long the class is and what it is for.
+
+To import it, I copy the JSON and, in TreadSync, open **Manual**, tap **+**, and choose **Paste a class** (or save the file and choose **Import a class**). It opens in the class builder with any problems listed underneath, and nothing is saved until I press Save. If I paste a problem back to you, fix exactly that and give me the whole file again. Problems about a jump between sets count the sets as they run, with every repeat written out; other problems count them as written.
+
+## What a class is
+
+A class is an ordered list of **blocks**, and each block is an ordered list of one or more **sets**. Each set asks me to hold one effort at one treadmill grade for a length of time. Sets run back to back; blocks are the sections the class is divided into.
+
+A block may **repeat**. A block of two sets marked `"repeats": 3` runs six sets and contributes three times its length to the class. Write an interval once and repeat it rather than copying it out.
+
+## The rule that surprises people: efforts, never speeds
+
+**A set prescribes an effort, never a speed.** There is no field for a speed in any unit, and adding one will not work. I set my own speed for each effort in TreadSync, and that is personal and changes as I get fitter. Efforts, slowest first:
+
+| `pace` | Shown as | What it feels like |
+| --- | --- | --- |
+| `recovery` | Recovery | Catching your breath. A walk, or the slowest jog you have. |
+| `easy` | Easy | Conversational and repeatable. You could hold this all day. |
+| `moderate` | Moderate | Comfortably working. Full sentences, but you notice you are running. |
+| `challenging` | Challenging | Working. Short sentences only, and you would rather it ended. |
+| `hard` | Hard | Uncomfortable but controlled. Three or four words at a time. |
+| `veryHard` | Very Hard | Near the edge. A word or two, and only for a few minutes. |
+| `max` | Max | Everything you have. Rarely worth holding for more than a minute. |
+
+Write the effort exactly as the first column spells it: `recovery`, `easy`, `moderate`, `challenging`, `hard`, `veryHard`, `max`.
+
+From 7 % incline upward, TreadSync switches me onto a separate walking ladder, so a steep set at `hard` is a hard *hike*, not a run up a mountain. Use steep grades with slow-to-moderate efforts for climbs; keep running intervals below 7 %.
+
+A set may also carry an optional `pacePosition`, a number from `0` (the bottom of that effort's range of my speeds) to `1` (the top). It is still not a speed. Leave it out unless a set genuinely wants one end of its effort, such as the top of `hard` for a last interval; `0` is not the same as leaving it out.
+
+## The file
+
+```json
+{
+  "schema": "treadsync.class",
+  "schemaVersion": 2,
+  "name": "Threshold Pair",
+  "description": "Two threshold efforts with an easy float between them.",
+  "blocks": [
+    {
+      "name": "Warm-up",
+      "sets": [
+        { "pace": "recovery", "inclinePercent": 1.0, "minutes": 5 },
+        { "pace": "moderate", "inclinePercent": 1.0, "minutes": 3 }
+      ]
+    },
+    {
+      "name": "Threshold",
+      "repeats": 2,
+      "sets": [
+        { "pace": "hard", "inclinePercent": 2.0, "minutes": 4 },
+        { "pace": "easy", "inclinePercent": 1.0, "minutes": 2 }
+      ]
+    },
+    {
+      "name": "Cool-down",
+      "sets": [
+        { "pace": "recovery", "inclinePercent": 0.5, "minutes": 5 }
+      ]
+    }
+  ]
+}
+```
+
+That class is 25 minutes: 8, then 2 × 6, then 5.
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `schema` | yes | Exactly `"treadsync.class"`. |
+| `schemaVersion` | yes | `2`. |
+| `name` | yes | At most 22 characters - it is a list row. |
+| `description` | no | One or two sentences on what the class is for and how it should feel, shown before I start. Leave it out rather than writing an empty string. |
+| `blocks` | yes | At least one. |
+
+Each block:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `sets` | yes | At least one set, run in written order. |
+| `repeats` | no | How many times the whole block runs: a whole number from 1 to 30. Leave it out for once. |
+| `name` | no | At most 22 characters. Unnamed blocks are shown as `Block 1`, `Block 2`, so only name one when the name says more than the number. |
+
+Each set:
+
+| Field | Required | Meaning |
+| --- | --- | --- |
+| `pace` | yes | One of the efforts above. |
+| `inclinePercent` | yes | Treadmill grade in percent. |
+| `minutes` **or** `seconds` | yes | Length. Give one; if both, `seconds` wins. `seconds` must be a whole number; `minutes` may be a fraction and is rounded to the second. |
+| `pacePosition` | no | `0` to `1` inside the effort, as above. Usually left out. |
+
+Nothing else is read, so any other field is ignored.
+
+## Rules TreadSync checks
+
+- **Grade** from 0 % to 15 %, and a multiple of 0.5 % - one press of the treadmill's incline button. `2.3` is refused; write `2.5`.
+- **Each set** at least 5 seconds.
+- **Effort changes** between one set and the next as they run - across a block boundary too, and from a repeated block's last set back to its first: at most 6 steps up or 6 steps down the table above.
+- **Grade changes** between one set and the next as they run, counted the same way: at most 12 % up or 15 % down. A recovery at 0 % repeated into a climb at 13 % is a 13 % jump every pass.
+- **`pacePosition`**, when given, from `0` to `1` inclusive, as a number.
+- **Size**: at most 100 blocks, 300 sets as written, 1000 sets once repeats are counted, and 4 hours. A real class is nowhere near these.
+
+## No set that sounds like a change but is not one
+
+**Within one block, two sets in a row must not have the same `pace`, the same `inclinePercent` and the same `pacePosition`.** TreadSync plays a count-in before every set, so I would look up expecting a change and find none. Write one longer set instead.
+
+For the same reason, **a block with `repeats` must not end on the same pace, grade and `pacePosition` it starts with**, because each pass would run straight into the next with nothing changing. A block of a single set with `repeats` breaks this; write one set of the combined length.
+
+This rule stops at the block boundary: two *different* blocks may meet at the same pace and grade. The limits on effort and grade changes above do not stop there.
+
+## Writing a good one
+
+- Open easy. A class that starts at `hard` with no lead-in is one nobody runs twice.
+- Change one thing at a time where you can: an effort change and a big grade change at the same boundary is two adjustments with three seconds' warning.
+- Finish with a few minutes of `recovery` or `easy`.
+- Mind the total. TreadSync does not pad or trim a class to a round length, so the sum is the class.
+</pre>
+<!-- END GENERATED PROMPT -->
+</section>
+
+</main>
+
+<footer>
+  <p><a href="/">TreadSync</a> · Support and privacy</p>
+</footer>
+
+<script>
+  // Copies only. No request is made from this page.
+  (function () {
+    var button = document.getElementById("copy");
+    var text = document.getElementById("prompt-text");
+    if (!navigator.clipboard) { return; }
+    button.hidden = false;
+    button.addEventListener("click", function () {
+      navigator.clipboard.writeText(text.textContent).then(function () {
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = "Copy"; }, 2000);
+      });
+    });
+  })();
+</script>
+</body>
+</html>

@@ -13,8 +13,11 @@
     Privacy Policy URL  https://treadsync.digibel.ca/#privacy
 
   This page is the ONLY copy of the privacy policy. The app holds no text of its own: Settings ->
-  Privacy Policy opens SettingsView.privacyPolicyURL, which is a placeholder until this page is
-  hosted and must then be set to the same #privacy URL as App Store Connect.
+  Privacy Policy opens SettingsView.privacyPolicyURL, which is this page's #privacy URL - the same
+  string as App Store Connect's Privacy Policy URL. Moving the page means changing both.
+
+  The domain sits behind Cloudflare. Its Email Address Obfuscation must stay off for this
+  hostname: it rewrites the mailto: links and injects a script, which breaks "no scripts" above.
 
   When the app's data handling changes, change the policy here in the same commit and move the
   Effective date. See app-store/README.md section 3.
@@ -171,49 +174,95 @@
   <details>
     <summary>Why does TreadSync ask for Apple Health access?</summary>
     <p>To read your heart rate and heart rate zones during a class, to show your other runs in
-    History, and to save each class as a workout. Your date of birth, height, body fat and fitness
-    figures are asked for separately, and only if you switch on <em>Share Health Data</em> in Web
+    History with TreadSync Pro, and to save each class as a workout. Your date of birth, height,
+    body fat and fitness figures are asked for separately, and only if you switch on <em>Share Health Data</em> in Web
     Transfer. You can change any of this at any time in the Health app under Profile → Apps →
     TreadSync. Classes still run if you decline.</p>
   </details>
 
   <details>
-    <summary>What do tips unlock?</summary>
-    <p>Nothing. TreadSync is free, with no ads and nothing locked. The Tip Jar in Settings offers
-    optional one-time tips for anyone who would like to say thanks, as often as they like. Once you
-    have tipped, Settings shows you as a TreadSync Supporter. On a new iPhone, or after reinstalling,
-    tap <strong>Restore Purchases</strong> in the same section.</p>
-    <p>Tips are processed by Apple. To ask for a refund, go to
+    <summary>Is TreadSync free?</summary>
+    <p>TreadSync is free to download, with no ads and no subscription. The free app runs a complete
+    class: treadmill pairing, live figures, <strong>START &amp; SET</strong>, 33 classes, free runs,
+    Apple Watch, Apple Health, Momentum and History.</p>
+    <p><strong>TreadSync Pro</strong> is a one-time in-app purchase (US$14.99 in the United States;
+    the App Store shows the price where you are) that adds:</p>
+    <ul>
+      <li><strong>AUTO</strong> speed and incline, on treadmills that accept control over Bluetooth
+      FTMS. Your first three AUTO classes are free, and a class counts only once AUTO has actually
+      set your treadmill.</li>
+      <li>Every class: all 300+, where the free app has 33.</li>
+      <li>The class builder, including copying a class from a recorded run.</li>
+      <li>Class files: share your classes and import other people's.</li>
+      <li>Full Trends: efficiency, streaks, best efforts and your best Momentum.</li>
+      <li>Your own heart rate zones, when Apple's estimate isn't yours.</li>
+      <li>Your other runs from Apple Health, brought into History.</li>
+      <li>Web Transfer.</li>
+      <li>The Live Activity on the Lock Screen and in the Dynamic Island during a class.</li>
+      <li>Fan control through your own Home Assistant.</li>
+      <li>Notifications for Shortcuts automations when a run starts, pauses or stops, or the fan
+      turns on or off.</li>
+    </ul>
+    <p>Pro is shared with your family through Family Sharing. If Pro is ever refunded, nothing you
+    have recorded or built is deleted.</p>
+    <p>Once you have Pro, a Tip Jar in Settings offers optional tips for anyone who would like to say
+    thanks. A tip is a thank-you only and doesn't add any features. On a new iPhone, or after
+    reinstalling, tap <strong>Restore Purchases</strong> in Settings.</p>
+    <p>Purchases are processed by Apple. To ask for a refund, go to
     <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p>
   </details>
 
   <details>
+    <summary>Can an AI write a class for me?</summary>
+    <p>Yes. In TreadSync, open <strong>Manual</strong>, tap <strong>+</strong> and choose
+    <em>Copy AI prompt</em>, then paste it into an AI chat and describe the class you want. Copy
+    the chat's answer and choose <em>Paste a class</em> in the same menu: the class opens in the
+    builder so you can check it before you save it. The prompt is also on the
+    <a href="/ai-classes/">AI classes page</a>. AI classes, like pasting and importing
+    classes, are part of TreadSync Pro.</p>
+  </details>
+
+  <details>
     <summary>Which units does TreadSync use?</summary>
-    <p>Speed is shown in miles per hour and distance in kilometers. Other units aren't available
-    yet.</p>
+    <p>Your choice. In Settings → Units, pick miles per hour or kilometers per hour for speed, and
+    kilometers or miles for distance; pace and splits follow the distance unit. Until you choose,
+    TreadSync follows your iPhone's region: miles per hour and miles in the United States, kilometers
+    per hour and kilometers in Canada. Changing units only changes how figures are shown, so nothing
+    you have recorded is converted or lost. Your choice follows you to your Apple Watch and, with
+    iCloud, to your other iPhones.</p>
   </details>
 
   <details>
     <summary>How do I move my workouts to a computer?</summary>
-    <p>Tap the network button at the top of the home screen to open Web Transfer, copy the address
-    it shows, open it in a browser on the same Wi-Fi network and type the code - or a password you
-    have set on that screen. It stops, and signs every browser out, as soon as you leave that
-    screen or the app. Your
-    Apple Health profile is shared only if you switch on <em>Share Health Data</em> on that screen,
-    and the switch is off again each time Web Transfer starts. Every class is also saved in Apple
-    Health.</p>
+    <p>With TreadSync Pro, tap the network button at the top of the home screen to open Web
+    Transfer, copy the address it shows, open it in a browser on the same Wi-Fi network and type the
+    code - or a password you have set on that screen. It stops, and signs every browser out, as soon
+    as you leave that screen or the app. Your Apple Health profile is shared only if you switch on
+    <em>Share Health Data</em> on that screen. It stays on until you turn it off, and only a
+    browser that has signed in can use it. Web Transfer's history download is the same file as <em>Back Up History</em> in
+    Settings, which is free and works without a computer. Every class is also saved in Apple Health,
+    with or without Pro.</p>
+  </details>
+  <details>
+    <summary>How do I keep a copy of my History?</summary>
+    <p>Your workout history is kept only on your iPhone and is not in iCloud. To keep a copy, open
+    Settings in TreadSync and tap <em>Back Up History</em>, then choose where to save the file in
+    Files. To bring it back, on the same iPhone or a new one, tap <em>Restore History</em> and choose
+    that file. Restoring only adds workouts that are not already in History, so it never replaces
+    anything. Both are free, with or without Pro.</p>
   </details>
 </section>
 
 <section id="privacy">
   <h2>Privacy Policy</h2>
-  <p class="muted">Effective December 9, 2026</p>
+  <p class="muted">Effective December 10, 2026</p>
 
   <p>TreadSync is made by Digibel Inc. ("Digibel", "we", "us"). The short version: <strong>we don't
   collect any of your data.</strong> TreadSync has no account and no server of ours, and it
   contains no advertising, analytics or tracking. Your workouts stay on your iPhone, your Apple
-  Watch, in Apple Health and, if iCloud is on, in your own iCloud account, where we cannot see
-  them.</p>
+  Watch and in Apple Health, and TreadSync never puts your workout history or any health data in
+  iCloud. If iCloud is on, only your own classes, folders and settings are kept in your own iCloud
+  account, where we cannot see them.</p>
 
   <h3>What TreadSync uses, and where it stays</h3>
   <div class="table-wrap">
@@ -241,23 +290,34 @@
         location by default; you can grant a precise one in iPhone Settings, but it is not
         needed</td>
         <td>Recording where a class was run</td>
-        <td>Saved with that workout on your devices, in Apple Health and in your iCloud copy of
-        your history (below). To turn the coordinate
+        <td>Saved with that workout on your devices and in Apple Health. To turn the coordinate
         into a place name, it is sent to Apple's map service, which handles it under
         <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.</td>
       </tr>
       <tr>
-        <td>Your workout history, including the heart rate, speed, incline, route and place
-        recorded with each class, and the classes and folders you create</td>
-        <td>Running the app, and bringing your history back if you reinstall TreadSync or move to a
+        <td>Your workout history, including the heart rate, heart rate zones, speed, incline,
+        route and place recorded with each class</td>
+        <td>Showing your History and Trends</td>
+        <td>On your iPhone only, and in your device backups like any app's data. Never sent to
+        iCloud</td>
+      </tr>
+      <tr>
+        <td>The classes and folders you create</td>
+        <td>Running the app, and bringing your classes back if you reinstall TreadSync or move to a
         new iPhone</td>
         <td>On your device and in your device backups like any app's data. If iCloud is on for
         TreadSync, also in the private iCloud database of your own Apple Account, which only you
         can read</td>
       </tr>
       <tr>
+        <td>Your heart rate zones</td>
+        <td>Showing which zone you are in during a class and in History</td>
+        <td>On your iPhone and Apple Watch, and in your device backups. Never sent to iCloud</td>
+      </tr>
+      <tr>
         <td>Your settings: pace levels and speeds, class adjustments, favourite and hidden
-        classes, heart rate zones, audio cue and notification choices</td>
+        classes, the AUTO switch, display units for speed and distance, audio cue and notification
+        choices</td>
         <td>Running the app, and keeping your other iPhones set up the same way</td>
         <td>On your device and in your device backups like any app's data. If iCloud is on for
         TreadSync, also in the iCloud key-value storage of your own Apple Account, which only you
@@ -282,23 +342,29 @@
   <p>We never use Health data for advertising or marketing, never sell it, and never share it with
   third parties. Apple Health manages its own data, including any iCloud syncing you have turned
   on for Health. TreadSync's own history, which includes the heart rate recorded during each
-  class, lives in the app's storage on your iPhone, so it is included in your device backups
-  (iCloud Backup or a computer backup) as any app's data is.</p>
+  class, lives only in the app's storage on your iPhone. TreadSync never sends it to iCloud itself;
+  like any app's data, it is included in a whole-device backup (iCloud Backup or a computer backup)
+  if you have one turned on.</p>
 
   <h3>iCloud</h3>
-  <p>If you are signed in to iCloud and iCloud is on for TreadSync, your workout history, your
-  custom classes and your folders are also kept in the private iCloud database of your own Apple
-  Account, using Apple's CloudKit, so they come back if you delete and reinstall TreadSync or set
-  up a new iPhone. That database belongs to you: only you can read it, it counts towards your own
-  iCloud storage, and Apple holds it under
-  <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>. Digibel cannot see,
-  read or download anything in it, and nothing is sent to a server of ours. Your settings travel
-  the same way, through Apple's iCloud key-value storage, so a second iPhone signed in to the same
-  account uses the same pace levels, class adjustments, favourites, heart rate zones and audio
-  choices. Your paired treadmill, your Web Transfer password and your Home Assistant address and
-  token stay on the iPhone they were set up on and are never sent to iCloud. To stop it, turn
-  TreadSync off in iPhone Settings → your name → iCloud; TreadSync then keeps everything on your
-  iPhone only.</p>
+  <p><strong>TreadSync never stores your workout history, heart rate, heart rate zones or any
+  other health data in iCloud.</strong> They stay on your iPhone (and, for zones, your Apple Watch).
+  To keep a copy of your history or move it to a new iPhone, use <em>Back Up History</em> in
+  TreadSync's Settings, which is free and saves a file wherever you choose in Files. If you choose
+  iCloud Drive, that file is yours and is stored there like any other file you save; TreadSync
+  never puts it there on its own.</p>
+  <p>If you are signed in to iCloud and iCloud is on for TreadSync, your custom classes and your
+  folders are also kept in the private iCloud database of your own Apple Account, using Apple's
+  CloudKit, so they come back if you delete and reinstall TreadSync or set up a new iPhone. That
+  database belongs to you: only you can read it, it counts towards your own iCloud storage, and
+  Apple holds it under <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a>.
+  Digibel cannot see, read or download anything in it, and nothing is sent to a server of ours.
+  Your settings travel the same way, through Apple's iCloud key-value storage, so a second iPhone
+  signed in to the same account uses the same pace levels, class adjustments, favourites, display
+  units, notification and audio choices. Your paired treadmill, your Web Transfer password and your
+  Home Assistant address and token stay on the iPhone they were set up on and are never sent to
+  iCloud. To stop it, turn TreadSync off in iPhone Settings → your name → iCloud; TreadSync then
+  keeps everything on your iPhone only.</p>
 
   <h3>Features that use your local network</h3>
   <ul>
@@ -308,7 +374,7 @@
     or a password you have chosen. A password is kept only in your iPhone's Keychain, is never
     backed up or sent to us, and is deleted when you switch back to a random code. A browser with that key can download your history
     and manage your classes, and, only if you switch on Share Health Data on that screen, read your
-    Health profile; that switch is off each time Web Transfer starts. The connection is plain,
+    Health profile; that switch stays on until you turn it off. The connection is plain,
     unencrypted HTTP, so use it only on a network you trust. Nothing is sent to us.</li>
     <li><strong>Home Assistant</strong> fan control is used only if you set it up. It sends on and
     off commands to your own Home Assistant server using the address and access token you enter.
@@ -318,11 +384,11 @@
     is the only feature that asks for Local Network permission.</li>
   </ul>
 
-  <h3>Tips</h3>
-  <p>Tips are in-app purchases processed entirely by Apple under your Apple Account. We never see
-  your name, Apple Account or payment details; Apple gives us only anonymous sales totals. To show
-  that you are a supporter, TreadSync reads your tip history from Apple on your device, and it
-  stays there.</p>
+  <h3>Purchases</h3>
+  <p>TreadSync Pro and tips are in-app purchases processed entirely by Apple under your Apple
+  Account. We never see your name, Apple Account or payment details; Apple gives us only anonymous
+  sales totals. To unlock Pro and to show that you are a supporter, TreadSync reads your purchases
+  from Apple on your device, and they stay there.</p>
 
   <h3>Sharing that you choose</h3>
   <p>When you share a picture of a run or export a class file, it goes only where you send it
@@ -342,9 +408,11 @@
     network at any time in iPhone Settings, or in the Health app under Profile → Apps →
     TreadSync.</li>
     <li>Delete any workout from History inside the app.</li>
-    <li>Deleting a workout, class or folder in TreadSync also deletes it from your iCloud copy.</li>
-    <li>Deleting TreadSync removes everything it stored on your device, but not its copy in your
-    iCloud, which is kept so a reinstall can bring it back. To delete that copy, go to iPhone
+    <li>Deleting a class or folder in TreadSync also deletes it from your iCloud copy.</li>
+    <li>Deleting TreadSync removes everything it stored on your device, including your workout
+    history, which has no other copy unless you saved one with <em>Back Up History</em> or Web
+    Transfer. Your classes,
+    folders and settings in iCloud are kept so a reinstall can bring them back. To delete them, go to iPhone
     Settings → your name → iCloud → Manage Account Storage (or Storage), choose TreadSync and
     delete its data. Workouts it saved to Apple
     Health stay there until you delete them in the Health app. iOS can keep an app's Keychain items
