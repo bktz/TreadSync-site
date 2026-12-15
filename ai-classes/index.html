@@ -20,7 +20,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
 <title>TreadSync — Write a class with AI</title>
-<meta name="description" content="A prompt that teaches an AI chat to write treadmill classes you can paste straight into TreadSync.">
+<meta name="description" content="A prompt that teaches an AI chat to write treadmill classes you can paste into TreadSync, and the steps to bring one in.">
 <style>
   /* index.html's palette and measure, so the two read as one site. */
   :root {
@@ -81,6 +81,80 @@
     font: .82rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     white-space: pre-wrap; overflow-wrap: anywhere;
   }
+  /* The steps: text beside its picture at the page's measure, stacked on a phone. */
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: step; }
+  .step {
+    counter-increment: step;
+    display: grid; grid-template-columns: 1fr 17.5rem; gap: 1.75rem; align-items: start;
+    padding: 1.75rem 0; border-top: 1px solid var(--rule);
+  }
+  .step:first-child { border-top: 0; padding-top: .5rem; }
+  li.step + li.step { margin-top: 0; }
+  .step h3 { font-size: 1.15rem; margin: 0 0 .35rem; display: flex; align-items: baseline; gap: .6rem; }
+  .step h3::before {
+    content: counter(step);
+    flex: none; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+    display: inline-grid; place-items: center; align-self: center;
+    font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    color: var(--accent); border: 1.5px solid var(--accent);
+  }
+  .step p { margin: 0; }
+  .step figure { margin: 0; justify-self: center; width: 100%; max-width: 17.5rem; }
+  @media (max-width: 34rem) {
+    .step { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  /* Screens from the app, cropped to their top. Always dark, because the app is. */
+  .phone {
+    position: relative; border-radius: 16px; overflow: hidden;
+    background: #000; border: 1px solid #2c2e33;
+    -webkit-mask-image: linear-gradient(#000 82%, transparent);
+            mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .phone img { display: block; width: 100%; height: auto; }
+  .ring {
+    position: absolute; border: 2.5px solid #ff9e2e; border-radius: 14px;
+    box-shadow: 0 0 0 4px rgba(255, 158, 46, .22);
+  }
+  /* A drawn panel for the one thing a screenshot cannot show: somebody else's app. Dark like
+     the phone, and plainly a drawing: no fake status bar, no fake glass. */
+  .panel {
+    background: #1c1c1f; color: #f2f4f8; border-radius: 16px; border: 1px solid #2c2e33;
+    font-size: .92rem;
+  }
+  .ring.round { border-radius: 50%; }
+  /* The open + menu, drawn over the real Manual screen where iOS puts it: under the button,
+     against the trailing edge. Sized in ems of a font scaled to the figure, so it shrinks with it. */
+  .menu {
+    position: absolute; right: 3%; top: 21.5%; width: 62%;
+    list-style: none; margin: 0; padding: .2em 0;
+    background: #2a2b2f; color: #f2f4f8; border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+    font-size: .72rem;
+  }
+  li.step .menu li { margin: 0; padding: .7em 1.1em; }
+  .menu li + li { border-top: 1px solid #3a3c41; }
+  .menu li:nth-child(5) { border-top: 5px solid #1d1e21; }
+  .menu li.pick { color: #ff9e2e; font-weight: 600; background: rgba(255, 158, 46, .16); }
+  .chat { padding: .9rem; display: grid; gap: .6rem; }
+  .chat p { margin: 0; line-height: 1.4; }
+  .bubble {
+    justify-self: end; max-width: 85%; background: #2c2e33; border-radius: 14px 14px 4px 14px;
+    padding: .5rem .75rem;
+  }
+  .reply { color: #c9cdd5; font-size: .85rem; }
+  .code { border: 1px solid #2c2e33; border-radius: 12px; overflow: hidden; background: #0b0b0d; }
+  .code-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .3rem .6rem; font-size: .75rem; color: #a3a8b3; border-bottom: 1px solid #2c2e33;
+  }
+  .copy-chip {
+    color: #ff9e2e; font-weight: 600; border: 1.5px solid #ff9e2e; border-radius: 999px;
+    padding: .05rem .55rem; box-shadow: 0 0 0 3px rgba(255, 158, 46, .22);
+  }
+  .code pre {
+    margin: 0; border: 0; border-radius: 0; background: none; color: #f2f4f8;
+    padding: .6rem .7rem; font-size: .72rem; max-height: none;
+  }
   footer { padding-top: 3rem; padding-bottom: 4rem; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -88,8 +162,8 @@
 
 <header>
   <h1><span class="mark" aria-hidden="true"></span>Write a class with AI</h1>
-  <p class="lede">Teach any AI chat TreadSync's class format, describe the workout you want, and
-  paste the result straight into the app.</p>
+  <p class="lede">Teach the AI chat you use TreadSync's class format, describe the class you want,
+  and paste what it writes into the app, where it runs at your own speeds. Part of TreadSync Pro.</p>
 </header>
 
 <nav aria-label="Site">
@@ -102,20 +176,115 @@
 
 <section id="how">
   <h2>How it works</h2>
-  <ol>
-    <li>Copy the prompt below, or in TreadSync open <strong>Manual</strong>, tap
-    <strong>+</strong> and choose <strong>Copy AI prompt</strong>.</li>
-    <li>Paste it into a new AI chat. The chat will ask what you'd like: say how long, what kind of
-    session, and anything to avoid.</li>
-    <li>Copy the class it writes. In TreadSync open <strong>Manual</strong>, tap <strong>+</strong>
-    and choose <strong>Paste a class</strong>. If the chat gave you a <code>.treadsync</code> file
-    instead, choose <strong>Import a class</strong>.</li>
-    <li>The class opens in the class builder with any problems listed underneath. Nothing is saved
-    until you tap Save, and you can ask the chat to fix a problem by pasting it back.</li>
+  <ol class="steps">
+    <li class="step">
+      <div class="step-text">
+        <h3>Open Manual</h3>
+        <p>On the <strong>Workouts</strong> screen, tap <strong>Manual</strong>. It holds the
+        classes you build or bring in.</p>
+      </div>
+      <figure class="phone">
+        <img src="images/workouts.png" width="720" height="967" loading="lazy"
+          alt="The TreadSync Workouts screen listing Free run, Classes and Manual, with Manual circled.">
+        <span class="ring" style="left:2%;top:58.5%;width:96%;height:14%" aria-hidden="true"></span>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="step-text">
+        <h3>Copy the AI prompt</h3>
+        <p>Tap <strong>+</strong> at the top right, then <strong>Copy AI prompt</strong>. You can
+        also copy <a href="#prompt">the prompt on this page</a>.</p>
+      </div>
+      <figure class="phone">
+        <img src="images/manual.png" width="720" height="967" loading="lazy"
+          alt="The Manual screen with its + menu open and Copy AI prompt highlighted.">
+        <span class="ring round" style="left:83.3%;top:10.6%;width:13.4%;height:10%" aria-hidden="true"></span>
+        <ul class="menu" aria-hidden="true">
+          <li>New class</li>
+          <li>New folder</li>
+          <li>Import a class</li>
+          <li>Paste a class</li>
+          <li class="pick">Copy AI prompt</li>
+        </ul>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="step-text">
+        <h3>Ask your AI chat</h3>
+        <p>Paste the prompt into a new chat. It should ask what you'd like: say how long, what kind
+        of session, and anything to avoid. It replies with the class in a code block and the steps
+        for bringing it into TreadSync.</p>
+      </div>
+      <figure class="panel chat" aria-label="An AI chat: the runner asks for 25 minutes with two threshold efforts, and the reply holds the class as JSON in a code block with a Copy button, followed by the steps to add it to TreadSync.">
+        <p class="bubble">25 minutes, two threshold efforts, keep the hills gentle.</p>
+        <div class="code">
+          <div class="code-head"><span>json</span><span class="copy-chip">Copy</span></div>
+<pre aria-hidden="true">{
+  "schema": "treadsync.class",
+  "schemaVersion": 2,
+  "name": "Threshold Pair",
+  "blocks": [ … ]
+}</pre>
+        </div>
+        <p class="reply">25 minutes: two 4-minute threshold efforts with an easy float between.</p>
+        <p class="reply"><strong>Add it to TreadSync</strong><br>1. Copy the class…</p>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="step-text">
+        <h3>Paste it into TreadSync</h3>
+        <p>Copy the code block (or the whole reply). Back in <strong>Manual</strong>, tap
+        <strong>+</strong>, then <strong>Paste a class</strong>, and tap <strong>Allow Paste</strong>
+        if asked. If the chat gave you a <code>.treadsync</code> file instead, choose
+        <strong>Import a class</strong>.</p>
+      </div>
+      <figure class="phone">
+        <img src="images/manual.png" width="720" height="967" loading="lazy"
+          alt="The Manual screen with its + menu open and Paste a class highlighted.">
+        <span class="ring round" style="left:83.3%;top:10.6%;width:13.4%;height:10%" aria-hidden="true"></span>
+        <ul class="menu" aria-hidden="true">
+          <li>New class</li>
+          <li>New folder</li>
+          <li>Import a class</li>
+          <li class="pick">Paste a class</li>
+          <li>Copy AI prompt</li>
+        </ul>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="step-text">
+        <h3>Check it, then save</h3>
+        <p>The class opens in the class builder. Any problems are listed under its name; copy one
+        back to the chat and it will fix it. Nothing is saved until you tap <strong>Save</strong>.</p>
+      </div>
+      <figure class="phone">
+        <img src="images/builder.png" width="720" height="967" loading="lazy"
+          alt="The class builder showing Threshold Pair, 25 minutes in three blocks, with the Save button circled.">
+        <span class="ring" style="left:77.5%;top:10.6%;width:19.8%;height:10%" aria-hidden="true"></span>
+      </figure>
+    </li>
+
+    <li class="step">
+      <div class="step-text">
+        <h3>Run it</h3>
+        <p>The class is in <strong>Manual</strong> with the rest, ready to start like any other.</p>
+      </div>
+      <figure class="phone">
+        <img src="images/saved.png" width="720" height="967" loading="lazy"
+          alt="The Manual list with Threshold Pair, 25 minutes, added below two other classes and circled.">
+        <span class="ring" style="left:2%;top:63.5%;width:96%;height:18.3%" aria-hidden="true"></span>
+      </figure>
+    </li>
   </ol>
   <p class="muted">Classes set an effort, never a speed: TreadSync turns each effort into your own
-  speeds from Settings. AI classes are part of TreadSync Pro: the prompt is here for anyone to
-  read, but copying it in the app, pasting a class and importing one need Pro.</p>
+  speeds from Settings, so a class from a chat fits you, and AUTO can run it on a treadmill that
+  accepts control, like any other class. TreadSync has no AI of its own and sends nothing to the
+  chat. AI classes are part of TreadSync Pro: the prompt is here for anyone to read, but copying it
+  in the app, pasting a class and importing one need Pro.</p>
 </section>
 
 <section id="prompt">
@@ -136,9 +305,10 @@ You are helping me write a treadmill class for TreadSync, an iPhone app that run
 3. Give me the class:
    - If you can create downloadable files, attach it as a file named after the class and ending in `.treadsync`, such as `threshold-pair.treadsync`.
    - **Always** also show the same JSON in one ```json code block, with nothing else inside it, so I can copy it. Plain JSON only: no comments, no trailing commas, numbers written as numbers.
-4. Finish with one line saying how long the class is and what it is for.
+4. Under the code block, write one line saying how long the class is and what it is for.
+5. End the reply with the steps in **Ending every reply** at the bottom of these instructions.
 
-To import it, I copy the JSON and, in TreadSync, open **Manual**, tap **+**, and choose **Paste a class** (or save the file and choose **Import a class**). It opens in the class builder with any problems listed underneath, and nothing is saved until I press Save. If I paste a problem back to you, fix exactly that and give me the whole file again. Problems about a jump between sets count the sets as they run, with every repeat written out; other problems count them as written.
+If I paste a problem from TreadSync back to you, fix exactly that and give me the whole class again, ending the same way. Problems about a jump between sets count the sets as they run, with every repeat written out; other problems count them as written.
 
 ## What a class is
 
@@ -252,6 +422,24 @@ This rule stops at the block boundary: two *different* blocks may meet at the sa
 - Change one thing at a time where you can: an effort change and a big grade change at the same boundary is two adjustments with three seconds' warning.
 - Finish with a few minutes of `recovery` or `easy`.
 - Mind the total. TreadSync does not pad or trim a class to a round length, so the sum is the class.
+
+## Ending every reply
+
+Every reply that contains a class, a corrected one included, ends with the steps below, written as ordinary text rather than inside a code block. I read them on my phone with TreadSync open beside the chat, so copy them exactly: do not shorten them, merge them or refer me back to an earlier reply.
+
+```markdown
+**Add it to TreadSync**
+
+1. Copy the class: tap the copy button on the code block above, or select everything inside it and copy it.
+2. Open TreadSync. On the **Workouts** screen, tap **Manual**.
+3. Tap **+** at the top right, then **Paste a class**. If your iPhone asks, tap **Allow Paste**.
+4. The class opens in the class builder. Anything TreadSync wants changed is listed under the class's name, and nothing is saved yet.
+5. Tap **Save**. The class is now in **Manual**, ready to run like any other.
+
+If TreadSync lists a problem, copy it and paste it here, and I'll fix it.
+```
+
+If you attached a `.treadsync` file as well, add one more line after step 3: *Or save the attached file, then choose **Import a class** instead of Paste a class.*
 </pre>
 <!-- END GENERATED PROMPT -->
 </section>
