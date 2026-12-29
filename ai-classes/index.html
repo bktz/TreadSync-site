@@ -21,6 +21,8 @@
 <meta name="color-scheme" content="dark light">
 <title>TreadSync — Use your own AI chat to write a class</title>
 <meta name="description" content="Use your own AI chat to write a treadmill class, then import it into TreadSync. TreadSync has no AI and doesn't generate classes.">
+<!-- The mark, inline: without one every browser asks for /favicon.ico and is given a 404. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040405'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff9e2e'/%3E%3C/svg%3E">
 <style>
   /* index.html's palette and measure, so the two read as one site. */
   :root {
@@ -43,6 +45,8 @@
     }
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
     background: var(--bg);
@@ -51,20 +55,27 @@
     -webkit-text-size-adjust: 100%;
   }
   main, header, footer, nav { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
-  header { padding-top: 4rem; padding-bottom: 1.5rem; }
+  header { padding-top: 4rem; padding-bottom: .9rem; }
   .mark {
     display: inline-block; width: .7rem; height: .7rem; border-radius: 50%;
     background: var(--accent); margin-right: .55rem; vertical-align: .12em;
   }
-  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; }
+  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; text-wrap: balance; }
   .lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
-  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-  nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+  /* The links are padded to a finger's height. The rule under them belongs to the first section
+     because main is inset and nav is not: on nav it ran 20 px past the text on both sides. */
+  nav { display: flex; gap: 0 1.25rem; flex-wrap: wrap; padding-bottom: 1.4rem; }
+  nav a { color: var(--text); text-decoration: none; font-weight: 600; padding: .6rem 0; }
   nav a:hover, nav a:focus-visible { color: var(--accent); }
-  section { padding: 2.5rem 0 .5rem; }
+  section { padding: 2.5rem 0 .5rem; scroll-margin-top: 1rem; }
+  main > section:first-child { border-top: 1px solid var(--rule); }
   h2 { font-size: 1.55rem; letter-spacing: -.01em; margin: 0 0 1rem; }
+  p, li { text-wrap: pretty; }
   .muted { color: var(--muted); }
   a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible, pre:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+  }
   ol { padding-left: 1.3rem; }
   li + li { margin-top: .5rem; }
   .prompt-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -107,26 +118,37 @@
   .phone {
     position: relative; border-radius: 16px; overflow: hidden;
     background: #000; border: 1px solid #2c2e33;
-    -webkit-mask-image: linear-gradient(#000 82%, transparent);
-            mask-image: linear-gradient(#000 82%, transparent);
+  }
+  /* Fades out where the crop ends, on black only: over the light page it turns to grey smoke. */
+  @media (prefers-color-scheme: dark) {
+    .phone {
+      -webkit-mask-image: linear-gradient(#000 84%, transparent);
+              mask-image: linear-gradient(#000 84%, transparent);
+    }
   }
   .phone img { display: block; width: 100%; height: auto; }
+  /* Placed by its centre, so it stays concentric with the control it marks at any size. The
+     centres are measured from the pictures (the + button is 612-691 across and 111-190 down in
+     720 x 967); measure again if make site-images moves them. */
   .ring {
-    position: absolute; border: 2.5px solid #ff9e2e; border-radius: 14px;
+    position: absolute; transform: translate(-50%, -50%);
+    border: 2.5px solid #ff9e2e; border-radius: 14px;
     box-shadow: 0 0 0 4px rgba(255, 158, 46, .22);
   }
+  .ring.plus { left: 90.5%; top: 15.56%; width: 14.6%; aspect-ratio: 1; border-radius: 50%; }
+  .ring.save { left: 87.25%; top: 15.56%; width: 21.1%; height: 10.86%; border-radius: 999px; }
+  .ring.row { left: 50%; width: 97%; }
   /* A drawn panel for the one thing a screenshot cannot show: somebody else's app. Dark like
      the phone, and plainly a drawing: no fake status bar, no fake glass. */
   .panel {
     background: #1c1c1f; color: #f2f4f8; border-radius: 16px; border: 1px solid #2c2e33;
     font-size: .92rem;
   }
-  .ring.round { border-radius: 50%; }
   /* The open + menu, drawn over the real Manual screen where iOS puts it: under the button,
      against the trailing edge. Sized in ems of a font scaled to the figure, so it shrinks with it. */
   .menu {
-    position: absolute; right: 3%; top: 21.5%; width: 62%;
-    list-style: none; margin: 0; padding: .2em 0;
+    position: absolute; right: 3%; top: 23.6%; width: 62%;
+    list-style: none; margin: 0; padding: 0; overflow: hidden;
     background: #2a2b2f; color: #f2f4f8; border-radius: 14px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
     font-size: .72rem;
@@ -187,7 +209,7 @@
       <figure class="phone">
         <img src="images/workouts.png" width="720" height="967" loading="lazy"
           alt="The TreadSync Workouts screen listing Free run, Classes, Programs and Manual, with Manual circled.">
-        <span class="ring" style="left:2%;top:71.5%;width:96%;height:13%" aria-hidden="true"></span>
+        <span class="ring row" style="top:77.9%;height:13%" aria-hidden="true"></span>
       </figure>
     </li>
 
@@ -200,7 +222,7 @@
       <figure class="phone">
         <img src="images/manual.png" width="720" height="967" loading="lazy"
           alt="The Manual screen with its + menu open and Copy AI prompt highlighted.">
-        <span class="ring round" style="left:83.3%;top:10.6%;width:13.4%;height:10%" aria-hidden="true"></span>
+        <span class="ring plus" aria-hidden="true"></span>
         <ul class="menu" aria-hidden="true">
           <li>New class</li>
           <li>New folder</li>
@@ -245,7 +267,7 @@
       <figure class="phone">
         <img src="images/manual.png" width="720" height="967" loading="lazy"
           alt="The Manual screen with its + menu open and Paste a class highlighted.">
-        <span class="ring round" style="left:83.3%;top:10.6%;width:13.4%;height:10%" aria-hidden="true"></span>
+        <span class="ring plus" aria-hidden="true"></span>
         <ul class="menu" aria-hidden="true">
           <li>New class</li>
           <li>New folder</li>
@@ -266,7 +288,7 @@
       <figure class="phone">
         <img src="images/builder.png" width="720" height="967" loading="lazy"
           alt="The class builder showing Threshold Pair, 25 minutes in three blocks, with the Save button circled.">
-        <span class="ring" style="left:77.5%;top:10.6%;width:19.8%;height:10%" aria-hidden="true"></span>
+        <span class="ring save" aria-hidden="true"></span>
       </figure>
     </li>
 
@@ -278,7 +300,7 @@
       <figure class="phone">
         <img src="images/saved.png" width="720" height="967" loading="lazy"
           alt="The Manual list with Threshold Pair, 25 minutes, added below two other classes and circled.">
-        <span class="ring" style="left:2%;top:63.5%;width:96%;height:18.3%" aria-hidden="true"></span>
+        <span class="ring row" style="top:74.05%;height:18%" aria-hidden="true"></span>
       </figure>
     </li>
   </ol>
@@ -292,7 +314,7 @@
 <section id="prompt">
   <div class="prompt-head">
     <h2>The prompt</h2>
-    <button type="button" id="copy" hidden>Copy</button>
+    <button type="button" id="copy" aria-live="polite" hidden>Copy</button>
   </div>
 <!-- BEGIN GENERATED PROMPT -->
 <pre id="prompt-text">
@@ -449,7 +471,7 @@ If you attached a `.treadsync` file as well, add one more line after step 3: *Or
 </main>
 
 <footer>
-  <p><a href="/">TreadSync</a> · Support and privacy</p>
+  <p><a href="/">TreadSync</a> · <a href="/#support">Support</a> · <a href="/#privacy">Privacy Policy</a></p>
 </footer>
 
 <script>
@@ -457,6 +479,11 @@ If you attached a `.treadsync` file as well, add one more line after step 3: *Or
   (function () {
     var button = document.getElementById("copy");
     var text = document.getElementById("prompt-text");
+    // The prompt scrolls inside its box, and Safari will not focus a scrolling box unless asked, so
+    // the arrow keys could not reach the rest of it. Set here because the <pre> is generated.
+    text.tabIndex = 0;
+    text.setAttribute("role", "region");
+    text.setAttribute("aria-label", "The prompt");
     if (!navigator.clipboard) { return; }
     button.hidden = false;
     button.addEventListener("click", function () {

@@ -16,8 +16,9 @@
   Privacy Policy opens SettingsView.privacyPolicyURL, which is this page's #privacy URL - the same
   string as App Store Connect's Privacy Policy URL. Moving the page means changing both.
 
-  The domain sits behind Cloudflare. Its Email Address Obfuscation must stay off for this
-  hostname: it rewrites the mailto: links and injects a script, which breaks "no scripts" above.
+  The domain sits behind Cloudflare, whose Email Address Obfuscation rewrites mailto: links and
+  injects a script to undo it, which breaks "no scripts" above and leaves the address unreadable
+  without one. The email_off comments around each address opt it out; a new address needs a pair.
 
   When the app's data handling changes, change the policy here in the same commit and move the
   Effective date. See app-store/README.md section 3.
@@ -29,6 +30,8 @@
 <meta name="color-scheme" content="dark light">
 <title>TreadSync — Support and Privacy</title>
 <meta name="description" content="Support, frequently asked questions and the privacy policy for TreadSync, guided treadmill classes for iPhone and Apple Watch.">
+<!-- The mark, inline: without one every browser asks for /favicon.ico and is given a 404. -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23040405'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23ff9e2e'/%3E%3C/svg%3E">
 <style>
   /* The app's own palette: the near-black run background and the orange it uses for
      out-of-band and "run before" marks. Light mode darkens the orange to keep link contrast. */
@@ -62,21 +65,28 @@
     -webkit-text-size-adjust: 100%;
   }
   main, header, footer, nav { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem; }
-  header { padding-top: 4rem; padding-bottom: 1.5rem; }
+  header { padding-top: 4rem; padding-bottom: .9rem; }
   .mark {
     display: inline-block; width: .7rem; height: .7rem; border-radius: 50%;
     background: var(--accent); margin-right: .55rem; vertical-align: .12em;
   }
-  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; }
+  h1 { font-size: 2.4rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .5rem; text-wrap: balance; }
   .lede { color: var(--muted); font-size: 1.15rem; margin: 0; }
-  nav { display: flex; gap: 1.25rem; flex-wrap: wrap; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
-  nav a { color: var(--text); text-decoration: none; font-weight: 600; }
+  /* The links are padded to a finger's height. The rule under them belongs to the first section
+     because main is inset and nav is not: on nav it ran 20 px past the text on both sides. */
+  nav { display: flex; gap: 0 1.25rem; flex-wrap: wrap; padding-bottom: 1.4rem; }
+  nav a { color: var(--text); text-decoration: none; font-weight: 600; padding: .6rem 0; }
   nav a:hover, nav a:focus-visible { color: var(--accent); }
   section { padding: 2.5rem 0 .5rem; scroll-margin-top: 1rem; }
+  main > section:first-child { border-top: 1px solid var(--rule); }
   h2 { font-size: 1.55rem; letter-spacing: -.01em; margin: 0 0 1rem; }
   h3 { font-size: 1.05rem; margin: 1.75rem 0 .35rem; }
+  p, li { text-wrap: pretty; }
   .muted { color: var(--muted); }
   a { color: var(--accent); }
+  a:focus-visible, summary:focus-visible, pre:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px;
+  }
   ul { padding-left: 1.2rem; }
   li + li { margin-top: .35rem; }
   .card {
@@ -86,17 +96,37 @@
   .card p { margin: 0; }
   .card p + p { margin-top: .5rem; }
   .email { font-size: 1.2rem; font-weight: 600; }
-  details { border-top: 1px solid var(--rule); padding: .9rem 0; }
+  /* The padding is the summary's, so the whole row is the target rather than its one line of text. */
+  details { border-top: 1px solid var(--rule); }
+  details[open] { padding-bottom: 1rem; }
   details:last-of-type { border-bottom: 1px solid var(--rule); }
-  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary {
+    cursor: pointer; font-weight: 600; list-style: none; padding: .9rem 0;
+    display: flex; align-items: baseline; justify-content: space-between; gap: 1rem;
+  }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  summary::after { content: "+"; flex: none; color: var(--muted); font-weight: 400; }
   details[open] summary::after { content: "\2013"; }
   details p, details ul { margin: .6rem 0 0; }
+  details > summary + * { margin-top: -.3rem; }
   .table-wrap { overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
   th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--rule); }
   th { color: var(--muted); font-weight: 600; }
+  /* Three columns on a phone are three ribbons of two words a line, and a sideways scroll on the
+     narrowest. Each row becomes a block instead, with its headings down the side. */
+  @media (max-width: 34rem) {
+    table, tbody, tr, td { display: block; }
+    thead { display: none; }
+    tr { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    tbody tr:first-child { border-top: 1px solid var(--rule); }
+    td { position: relative; border: 0; padding: 0 0 0 4.25rem; }
+    td + td { margin-top: .5rem; }
+    td::before { position: absolute; left: 0; color: var(--muted); font-weight: 600; }
+    td:nth-child(1)::before { content: "Data"; }
+    td:nth-child(2)::before { content: "Why"; }
+    td:nth-child(3)::before { content: "Where"; }
+  }
   footer { padding-top: 3rem; padding-bottom: 4rem; color: var(--muted); font-size: .9rem; }
 </style>
 </head>
@@ -120,7 +150,7 @@
   <p>A question, a treadmill that won't connect, or an idea for a class: email us and a real person
   will reply, usually within two business days.</p>
   <div class="card">
-    <p class="email"><a href="mailto:digibelinc@gmail.com?subject=TreadSync%20support">digibelinc@gmail.com</a></p>
+    <p class="email"><!--email_off--><a href="mailto:digibelinc@gmail.com?subject=TreadSync%20support">digibelinc@gmail.com</a><!--/email_off--></p>
     <p class="muted">It helps to include your treadmill's make and model, your iPhone and Apple Watch
     models, and the TreadSync version shown in Settings.</p>
   </div>
@@ -146,7 +176,7 @@
       Bluetooth connection at a time.</li>
       <li>Some consoles have a Bluetooth mode setting. On Horizon consoles, for example, switch the
       console from heart rate monitor mode to tablet mode.</li>
-      <li>Wake the console: many stop advertising when the display sleeps.</li>
+      <li>Wake the console: many can't be found while the display is asleep.</li>
       <li>Check that TreadSync has Bluetooth permission in iPhone Settings → Apps → TreadSync.</li>
     </ul>
   </details>
@@ -216,7 +246,7 @@
     <summary>How do training programs work?</summary>
     <p>A program is several weeks of classes and rest days that build toward one goal, such as a
     first 5K, a faster 10K, a half marathon or an hour's walk. Some are just for fun, like Climb
-    Everest. Open <strong>Programs</strong> on the home screen, choose one and pick the day it
+    Everest. Open <strong>Programs</strong> on the Workouts screen, choose one and pick the day it
     starts. You can follow it week by week or on a calendar, and more than one can be in progress.</p>
     <p>Finishing a class ticks it off. If you miss a day nothing is lost: do the class later, or skip
     it. Settings → Programs sets whether your weeks start on Monday or Sunday. First 5K and Walk a
@@ -270,9 +300,9 @@
 
   <details>
     <summary>How do I move my workouts to a computer?</summary>
-    <p>With TreadSync Pro, tap the network button at the top of the home screen to open Web
+    <p>With TreadSync Pro, tap the network button at the top of the Workouts screen to open Web
     Transfer, copy the address it shows, open it in a browser on the same Wi-Fi network and type the
-    code - or a password you have set on that screen. It stops, and signs every browser out, as soon
+    code, or a password you have set on that screen. It stops, and signs every browser out, as soon
     as you leave that screen or the app. Your Apple Health profile is shared only if you switch on
     <em>Share Health Data</em> on that screen. It stays on until you turn it off, and only a
     browser that has signed in can use it. Web Transfer's history download is the same file as <em>Back Up History</em> in
@@ -485,7 +515,7 @@
   effective date before that version is released.</p>
 
   <h3>Contact</h3>
-  <p>Questions about privacy: <a href="mailto:digibelinc@gmail.com?subject=TreadSync%20privacy">digibelinc@gmail.com</a></p>
+  <p>Questions about privacy: <!--email_off--><a href="mailto:digibelinc@gmail.com?subject=TreadSync%20privacy">digibelinc@gmail.com</a><!--/email_off--></p>
 </section>
 
 </main>
